@@ -1,0 +1,27 @@
+test_agreement_reject (test_class_prototypes.PrototypeTests.test_agreement_reject)
+高平均置信度但视图分歧过大仍拒绝。 ... ok
+test_causality_and_node_bound (test_class_prototypes.PrototypeTests.test_causality_and_node_bound)
+快照严格早于本批更新且节点数不超过类别数。 ... ok
+test_cold_and_snapshot_copy (test_class_prototypes.PrototypeTests.test_cold_and_snapshot_copy)
+冷启动为空，副本写入不改变内部状态。 ... ok
+test_confidence_reject (test_class_prototypes.PrototypeTests.test_confidence_reject)
+低置信度不进入原型。 ... ok
+test_dimension_drift (test_class_prototypes.PrototypeTests.test_dimension_drift)
+跨批次特征维度变化应明确报错。 ... ok
+test_ema_and_missing_class (test_class_prototypes.PrototypeTests.test_ema_and_missing_class)
+只更新出现类别，EMA数值可手算。 ... ok
+test_invalid_and_nonfinite (test_class_prototypes.PrototypeTests.test_invalid_and_nonfinite)
+拒绝错误维度、NaN与非法概率。 ... ok
+test_minimum_and_groups_not_views (test_class_prototypes.PrototypeTests.test_minimum_and_groups_not_views)
+两个样本不能因有多视图就超过支持度阈值。 ... ok
+test_reset_independence (test_class_prototypes.PrototypeTests.test_reset_independence)
+新实验不能继承旧状态。 ... ok
+test_cold_then_history (test_prototype_integration.IntegrationTests.test_cold_then_history)
+本批只能读取前批原型，当前新增支持不得泄漏至本批图。 ... ok
+test_disabled_equal_original (test_prototype_integration.IntegrationTests.test_disabled_equal_original)
+关闭时真实入口对图历史读取行为一致。 ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.053s
+
+OK

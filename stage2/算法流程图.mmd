@@ -1,0 +1,19 @@
+flowchart TB
+ subgraph A[Original]
+ A1[当前批次八视图特征与预测] --> A3[原PLCA图传播]
+ A2[大量历史样本特征与标签] --> A3
+ A3 --> A4[CE与KL更新及PMA]
+ end
+ subgraph B[Ours]
+ B1[当前批次八视图特征与预测] --> B2[仅当前节点PLCA]
+ B2 --> B3[CE与KL更新及PMA]
+ end
+ subgraph C[新方案]
+ C1[当前批次八视图特征与预测] --> C3[原PLCA 当前节点加至多C个原型]
+ C2[仅前序批次的原型快照] --> C3
+ C3 --> C4[CE与KL更新及PMA]
+ C3 --> C5[传播完成后更新历史原型]
+ C1 --> C5
+ C5 --> C6[置信度与视图一致性筛选 类别均值及EMA]
+ C6 --> C7[仅供下一批读取]
+ end

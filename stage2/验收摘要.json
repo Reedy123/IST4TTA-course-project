@@ -1,0 +1,11 @@
+{
+  "base_commit": "a9065bd1a37228e2d06ce23d6fb44d3f4fdf2d1d",
+  "branch": "experiment/causal-class-prototypes",
+  "gpu_experiments_run": false,
+  "cpu_tests_passed": 11,
+  "plans": {
+    "development": 12,
+    "holdout": 66,
+    "full": 135
+  }
+}
