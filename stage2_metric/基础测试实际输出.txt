@@ -1,0 +1,31 @@
+test_ambiguous_interface_rejected (test_metric_hook.HookTests.test_ambiguous_interface_rejected)
+接口变化不静默接到错误位置，源码有唯一匹配断言。 ... ok
+test_ast_search_matrix (test_metric_hook.HookTests.test_ast_search_matrix)
+真实加载器仅改变PLCA局部X，dataset中的原特征不变。 ... ok
+test_covariance_control_differs (test_residual_metric.MetricTests.test_covariance_control_differs)
+普通协方差与组内残差机制确实不同。 ... ok
+test_distance_formula (test_residual_metric.MetricTests.test_distance_formula)
+独立公式复核二次型距离和正定性。 ... ok
+test_entry_off_guard (test_residual_metric.MetricTests.test_entry_off_guard)
+关闭路径仍调用原加载器，新增加载器仅位于开关条件内。 ... ok
+test_faiss_contract_and_knn (test_residual_metric.MetricTests.test_faiss_contract_and_knn)
+连续float32同维输出，精确L2查询结果与独立二次型排序一致。 ... ok
+test_group_offset_invariance (test_residual_metric.MetricTests.test_group_offset_invariance)
+原图之间平移不影响残差估计，以单位阵探针独立验证线性映射。 ... ok
+test_invalid (test_residual_metric.MetricTests.test_invalid)
+拒绝缺失视图、NaN及非法矩阵参数。 ... ok
+test_isotropic_shrink (test_residual_metric.MetricTests.test_isotropic_shrink)
+完全向单位阵收缩时恢复欧氏距离。 ... ok
+test_no_mutation_determinism (test_residual_metric.MetricTests.test_no_mutation_determinism)
+不污染原模型特征，不改变NumPy随机状态。 ... ok
+test_off_identity (test_residual_metric.MetricTests.test_off_identity)
+关闭时不复制、不改变类型或数值。 ... ok
+test_rank_deficient (test_residual_metric.MetricTests.test_rank_deficient)
+低秩且维度高于样本数时仍有限。 ... ok
+test_zero_residual (test_residual_metric.MetricTests.test_zero_residual)
+无视图波动时退化欧氏距离。 ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.052s
+
+OK

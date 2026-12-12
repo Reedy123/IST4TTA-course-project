@@ -1,0 +1,13 @@
+flowchart TB
+ subgraph O[原Ours]
+ A[当前批次八视图前向] --> B[原始特征L2近邻] --> C[原PLCA] --> D[CE与KL更新及PMA]
+ end
+ subgraph N[A星 残差收缩度量]
+ E[同一批现成八视图特征] --> F[按原图减视图均值]
+ F --> G[组内残差散布 收缩与谱限制]
+ G --> H[迹归一化度量及对称平方根]
+ E --> I[局部搜索特征副本]
+ H --> I
+ I --> J[原FAISS L2近邻及资源复用]
+ J --> K[原PLCA] --> L[原CE与KL及PMA]
+ end
