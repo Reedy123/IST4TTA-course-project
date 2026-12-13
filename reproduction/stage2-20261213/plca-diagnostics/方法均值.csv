@@ -1,0 +1,6 @@
+method,scenarios,mean_wrong_to_right,mean_right_to_wrong,mean_net_correct,raw_group_accuracy_percent,corrected_group_accuracy_percent,group_delta_percentage_points,view_change_percent
+Original,4,43.25,39,4.25,88.6825,88.725,0.042499999999999996,4.53125
+Ours,4,79.75,91.75,-12,88.67,88.55,-0.12,5.8203125
+Ours-Prototype,4,77,90.5,-13.5,88.67,88.535,-0.135,5.791875
+Ours-Residual,4,111.25,145.5,-34.25,88.6975,88.355,-0.34249999999999997,6.7865625
+Ours-Covariance,4,93.75,120.75,-27,88.6725,88.4025,-0.27,6.3878125

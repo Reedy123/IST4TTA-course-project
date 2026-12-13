@@ -22,7 +22,7 @@ class ProfilingTests(unittest.TestCase):
             self.assertIn(name,names)
     def test_nested_and_rng(self):
         """排他时间求和不重叠，记录过程不消费任何随机数。"""
-        with tempfile.TemporaryDirectory() as d, patch('torch.cuda.synchronize'):
+        with tempfile.TemporaryDirectory() as d, patch('torch.cuda.synchronize'), patch('torch.cuda.reset_peak_memory_stats'), patch('torch.cuda.max_memory_allocated', return_value=0), patch('torch.cuda.max_memory_reserved', return_value=0):
             p=Profiler();p.configure('diagnostic',d)
             rng=(random.getstate(),np.random.get_state(),torch.get_rng_state().clone())
             p.start();p.begin_batch(0,128)

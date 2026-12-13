@@ -22,7 +22,7 @@ class Profiler:
 
     def start(self):
         """完整适应起点；初始评估不计入适应时间。"""
-        torch.cuda.synchronize();self.active=True;self.started=time.perf_counter()
+        torch.cuda.synchronize();torch.cuda.reset_peak_memory_stats();self.active=True;self.started=time.perf_counter()
 
     @contextmanager
     def stage(self, name, force=False, gpu=True):
@@ -60,7 +60,7 @@ class Profiler:
             counts[r['name']]=counts.get(r['name'],0)+1
         attributed=sum(totals.values());other=elapsed-attributed
         assert other>=-1e-5
-        summary=dict(kind=self.kind,adaptation_wall_seconds=elapsed,stage_exclusive_seconds=totals,
+        summary=dict(kind=self.kind,adaptation_wall_seconds=elapsed,peak_torch_allocated_bytes=torch.cuda.max_memory_allocated(),peak_torch_reserved_bytes=torch.cuda.max_memory_reserved(),stage_exclusive_seconds=totals,
                      stage_inclusive_seconds=inclusive,stage_calls=counts,unattributed_other_seconds=other,
                      checkpoint_block_seconds=self.io_seconds,normal_stages_interpretable=self.kind=='diagnostic',
                      note='诊断GPU阶段边界全设备同步；SciPy仅计CPU调用。正常仅起止同步，保存块单列但含可能的GPU等待。')

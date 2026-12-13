@@ -1,0 +1,49 @@
+{
+  "gaussian_noise": {
+    "sha256": "269c7f8f1b896cb96cf194814171d0cfc6d73a1546cd718ba629756a906ecaf1",
+    "shape": [
+      50000,
+      32,
+      32,
+      3
+    ]
+  },
+  "motion_blur": {
+    "sha256": "34baad18726fabefeb69b5cbedefda41ee7969dbed1562740ef9e1095d5dd954",
+    "shape": [
+      50000,
+      32,
+      32,
+      3
+    ]
+  },
+  "fog": {
+    "sha256": "48f8f040b3aa25850119400ac2afacf72affdaaa3fcdd5daff425e876f996e50",
+    "shape": [
+      50000,
+      32,
+      32,
+      3
+    ]
+  },
+  "jpeg_compression": {
+    "sha256": "60bd735b9bba513df1f22adc460942de6ef03f9e5870340464db1fc7e6331d51",
+    "shape": [
+      50000,
+      32,
+      32,
+      3
+    ]
+  },
+  "clean_files": {
+    "data_batch_1": "54636561a3ce25bd3e19253c6b0d8538147b0ae398331ac4a2d86c6d987368cd",
+    "data_batch_3": "0f00d98ebfb30b3ec0ad19f9756dc2630b89003e10525f5e148445e82aa6a1f9",
+    "batches.meta": "f962466ef690d46b226450fb9aadc74ba4bc64a76aa526b5827fe4bc5c7125cb",
+    "data_batch_4": "3f7bb240661948b8f4d53e36ec720d8306f5668bd0071dcb4e6c947f78e9682b",
+    "data_batch_5": "d91802434d8376bbaeeadf58a737e3a1b12ac839077e931237e0dcd43adcb154",
+    "test_batch": "f53d8d457504f7cff4ea9e021afcf0e0ad8e24a91f3fc42091b8adef61157831",
+    "data_batch_2": "766b2cef9fbc745cf056b3152224f7cf77163b330ea9a15f9392beb8b89bc5a8",
+    "readme.html": "4d1c3fb199d6a183ae03f5162b469d7bc04edf2fad9547bd5f224271d52f98e5"
+  },
+  "clean_test_count": 10000
+}

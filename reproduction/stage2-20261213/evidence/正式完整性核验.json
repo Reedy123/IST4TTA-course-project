@@ -1,0 +1,7 @@
+{
+  "runs": 20,
+  "verified": 1797174372.621613,
+  "checkpoints_finite": true,
+  "evaluation_inputs_equal": true,
+  "all_tail_batches": true
+}

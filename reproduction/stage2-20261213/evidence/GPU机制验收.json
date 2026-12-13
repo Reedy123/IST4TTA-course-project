@@ -1,0 +1,32 @@
+{
+  "old_vs_metric_off": {
+    "inputs_rng_exact": true,
+    "neighbors_distances_exact": true,
+    "pseudo_labels_exact": true,
+    "model_tensors_exact": true
+  },
+  "old_vs_prototype_off": {
+    "inputs_rng_exact": true,
+    "neighbors_distances_exact": true,
+    "pseudo_labels_exact": true,
+    "model_tensors_exact": true
+  },
+  "prototype_first_batch_exact": true,
+  "real_dataset_eight_view_group_order": true,
+  "prototype_edges": {
+    "nodes": 9,
+    "current_to_prototype": 749,
+    "prototype_to_current": 459
+  },
+  "Ours-Residual": {
+    "changed_neighbor_set_fraction": 0.9990234375,
+    "mean_overlap": 0.8493604473039218,
+    "transform_matches": true
+  },
+  "Ours-Covariance": {
+    "changed_neighbor_set_fraction": 0.9970703125,
+    "mean_overlap": 0.8052619485294119,
+    "transform_matches": true
+  },
+  "finite_and_memory_all": true
+}

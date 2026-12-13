@@ -10,9 +10,20 @@ def load_metric(path, faiss_mode, mode, views, capture=False, audit=False):
     """仅PLCA局部X改变；原dataset.features、分类概率及损失保持原样。"""
     path=Path(path);tree=ReplaceCalls().visit(instrument_tree(path.read_text()))
     plca=next(n for n in tree.body if isinstance(n,ast.FunctionDef) and n.name=='PLCA')
-    matches=[i for i,n in enumerate(plca.body) if isinstance(n,ast.Assign) and any(isinstance(t,ast.Name) and t.id=='X' for t in n.targets)]
+    # 计时包装会嵌套with，递归定位赋值所在的语句列表。
+    matches=[]
+    for parent in ast.walk(plca):
+        for _, body in ast.iter_fields(parent):
+            if isinstance(body,list):
+                for i,node in enumerate(body):
+                    if isinstance(node,ast.Assign) and any(isinstance(t,ast.Name) and t.id=='X' for t in node.targets):
+                        matches.append((body,i,node))
     if len(matches)!=1:raise RuntimeError('原PLCA特征接口变化')
-    plca.body.insert(matches[0]+1,ast.parse('X = metric_transform(X)').body[0])
+    body,position,assignment=matches[0]
+    expected=ast.parse("X = features.astype('float32')").body[0]
+    if ast.dump(assignment.value)!=ast.dump(expected.value):
+        raise RuntimeError('原PLCA特征初始化表达式变化')
+    body.insert(position+1,ast.parse('X = metric_transform(X)').body[0])
     # 与原load_faiss_profiled一致，正常模式仍记录FAISS整块。
     for n in ast.walk(tree):
         if isinstance(n,ast.Call) and isinstance(n.func,ast.Attribute) and n.func.attr=='stage' and n.args and isinstance(n.args[0],ast.Constant) and n.args[0].value=='faiss':

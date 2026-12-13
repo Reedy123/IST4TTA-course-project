@@ -1,0 +1,125 @@
+{
+  "archive_sha256": "dd557e1a683c517e254113f11674f21450991d40be16c4024083a1e733ea1b11",
+  "runs": [
+    {
+      "run": "42-gaussian_noise-Original",
+      "count": 10000,
+      "eight_correct": 8712,
+      "accuracy_matches": true
+    },
+    {
+      "run": "42-gaussian_noise-Ours",
+      "count": 10000,
+      "eight_correct": 8710,
+      "accuracy_matches": true
+    },
+    {
+      "run": "42-gaussian_noise-Ours-Prototype",
+      "count": 10000,
+      "eight_correct": 8708,
+      "accuracy_matches": true
+    },
+    {
+      "run": "42-gaussian_noise-Ours-Residual",
+      "count": 10000,
+      "eight_correct": 8714,
+      "accuracy_matches": true
+    },
+    {
+      "run": "42-gaussian_noise-Ours-Covariance",
+      "count": 10000,
+      "eight_correct": 8710,
+      "accuracy_matches": true
+    },
+    {
+      "run": "42-motion_blur-Original",
+      "count": 10000,
+      "eight_correct": 9259,
+      "accuracy_matches": true
+    },
+    {
+      "run": "42-motion_blur-Ours",
+      "count": 10000,
+      "eight_correct": 9253,
+      "accuracy_matches": true
+    },
+    {
+      "run": "42-motion_blur-Ours-Prototype",
+      "count": 10000,
+      "eight_correct": 9253,
+      "accuracy_matches": true
+    },
+    {
+      "run": "42-motion_blur-Ours-Residual",
+      "count": 10000,
+      "eight_correct": 9257,
+      "accuracy_matches": true
+    },
+    {
+      "run": "42-motion_blur-Ours-Covariance",
+      "count": 10000,
+      "eight_correct": 9257,
+      "accuracy_matches": true
+    },
+    {
+      "run": "42-fog-Original",
+      "count": 10000,
+      "eight_correct": 9016,
+      "accuracy_matches": true
+    },
+    {
+      "run": "42-fog-Ours",
+      "count": 10000,
+      "eight_correct": 9011,
+      "accuracy_matches": true
+    },
+    {
+      "run": "42-fog-Ours-Prototype",
+      "count": 10000,
+      "eight_correct": 9011,
+      "accuracy_matches": true
+    },
+    {
+      "run": "42-fog-Ours-Residual",
+      "count": 10000,
+      "eight_correct": 9010,
+      "accuracy_matches": true
+    },
+    {
+      "run": "42-fog-Ours-Covariance",
+      "count": 10000,
+      "eight_correct": 9014,
+      "accuracy_matches": true
+    },
+    {
+      "run": "42-jpeg_compression-Original",
+      "count": 10000,
+      "eight_correct": 8739,
+      "accuracy_matches": true
+    },
+    {
+      "run": "42-jpeg_compression-Ours",
+      "count": 10000,
+      "eight_correct": 8736,
+      "accuracy_matches": true
+    },
+    {
+      "run": "42-jpeg_compression-Ours-Prototype",
+      "count": 10000,
+      "eight_correct": 8737,
+      "accuracy_matches": true
+    },
+    {
+      "run": "42-jpeg_compression-Ours-Residual",
+      "count": 10000,
+      "eight_correct": 8728,
+      "accuracy_matches": true
+    },
+    {
+      "run": "42-jpeg_compression-Ours-Covariance",
+      "count": 10000,
+      "eight_correct": 8735,
+      "accuracy_matches": true
+    }
+  ]
+}

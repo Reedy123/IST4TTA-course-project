@@ -1,0 +1,194 @@
+test_empty_and_zero_capacity (test_admission.AdmissionTests)
+无样本通过和零容量不会伪造入库。 ... ok
+test_evaluation_passthrough (test_admission.AdmissionTests)
+评估阶段不使用筛选规则。 ... ok
+test_fifo_and_age (test_admission.AdmissionTests)
+奇数容量、后续空入库的年龄与原 FIFO 一致。 ... ok
+test_invalid_shape (test_admission.AdmissionTests)
+不完整视图组必须明确失败。 ... ok
+test_modes (test_admission.AdmissionTests)
+四模式选择预期原图，保持视图顺序。 ... ok
+test_noncontiguous_partial_batch (test_admission.AdmissionTests)
+不满批且首组拒绝时，保留后组原索引与 PLCA 标签对象。 ... ok
+test_original_rng_and_objects (test_admission.AdmissionTests)
+original 与原函数的内容、对象及随机数状态一致。 ... ok
+test_varied_views_and_batches (test_admission.AdmissionTests)
+不同视图数和不满批次仍保持分组。 ... ok
+test_callback_numbering (test_cg_replay.ReplayTests)
+回调的第k个状态与原生maxiter=k严格相同。 ... <decorator-gen-3>:2: DeprecationWarning: scipy.sparse.linalg.cg called without specifying `atol`. The default value will be changed in a future release. For compatibility, specify a value for `atol` explicitly, e.g., ``cg(..., atol=0)``, or to retain the old behavior ``cg(..., atol='legacy')``
+ok
+test_false_plateau (test_cg_replay.ReplayTests)
+短期稳定不等于未来不会翻转。 ... ok
+test_half_argmax (test_cg_replay.ReplayTests)
+官方半精度硬化可能与双精度argmax不同。 ... ok
+test_metrics (test_cg_replay.ReplayTests)
+原图八视图和逐视图计数分开，真值只进入评价。 ... ok
+test_permanent (test_cg_replay.ReplayTests)
+完全稳定与没有平台的轨迹均能正确处理。 ... ok
+test_agreement_reject (test_class_prototypes.PrototypeTests)
+高平均置信度但视图分歧过大仍拒绝。 ... ok
+test_causality_and_node_bound (test_class_prototypes.PrototypeTests)
+快照严格早于本批更新且节点数不超过类别数。 ... ok
+test_cold_and_snapshot_copy (test_class_prototypes.PrototypeTests)
+冷启动为空，副本写入不改变内部状态。 ... ok
+test_confidence_reject (test_class_prototypes.PrototypeTests)
+低置信度不进入原型。 ... ok
+test_dimension_drift (test_class_prototypes.PrototypeTests)
+跨批次特征维度变化应明确报错。 ... ok
+test_ema_and_missing_class (test_class_prototypes.PrototypeTests)
+只更新出现类别，EMA数值可手算。 ... ok
+test_invalid_and_nonfinite (test_class_prototypes.PrototypeTests)
+拒绝错误维度、NaN与非法概率。 ... ok
+test_minimum_and_groups_not_views (test_class_prototypes.PrototypeTests)
+两个样本不能因有多视图就超过支持度阈值。 ... ok
+test_reset_independence (test_class_prototypes.PrototypeTests)
+新实验不能继承旧状态。 ... ok
+test_algorithm_ast (test_complete_protocol.CompleteTests)
+还原保存条件和种子校验后，新旧入口AST完全相同。 ... ok
+test_command (test_complete_protocol.CompleteTests)
+新的扰动和种子可用，其他主要参数沿用原协议。 ... ok
+test_eval_unchanged (test_complete_protocol.CompleteTests)
+特征预处理、固定八视图生成及概率预测函数逐项不变。 ... ok
+test_interleaving (test_complete_protocol.CompleteTests)
+同一场景四模式分散到四轮，避免连续固定模式排序。 ... ok
+test_schedule (test_complete_protocol.CompleteTests)
+180个组合必须唯一，每扰动每种子恰有四模式。 ... ok
+test_summary (test_complete_protocol.CompleteTests)
+三种子样本标准差和配对差异必须按种子聚合，不能混成45次随机重复。 ... ok
+test_actual_self_mask (test_edge_reliability.EdgeTests)
+自环故意放在第二列，验证不误把首邻居当作自己。 ... ok
+test_algorithm_ast (test_edge_reliability.EdgeTests)
+删掉新增节点后，官方距离、对称化、右端、CG与硬化完全一致。 ... ok
+test_control_rng (test_edge_reliability.EdgeTests)
+独立打乱按八视图整块进行，保留权重分布及所有全局状态。 ... ok
+test_disabled_identity (test_edge_reliability.EdgeTests)
+Baseline及beta=0直接返回原张量，避免新增舍入。 ... ok
+test_exact_definition (test_edge_reliability.EdgeTests)
+使用直接逐视图其余均值独立核验向量化公式。 ... ok
+test_invalid_shapes (test_edge_reliability.EdgeTests)
+拒绝跨组形状、非法概率及不足两个视图。 ... ok
+test_leave_one_out (test_edge_reliability.EdgeTests)
+孤立异常视图不能把自己的票计入参考。 ... ok
+test_modes (test_edge_reliability.EdgeTests)
+三个单项/联合的权重与指定定义一致。 ... ok
+test_one_hot_consensus (test_edge_reliability.EdgeTests)
+两张不同原图分别一致时，各自可靠性均为1。 ... ok
+test_training_loop (test_edge_reliability.EdgeTests)
+新入口的整段适应循环与已验证FAISS入口相同。 ... ok
+test_uniform (test_edge_reliability.EdgeTests)
+均匀概率低置信、完全一致；联合权重下限为0.5。 ... ok
+test_exact_ast (test_faiss_runtime.FaissTests)
+恢复包装后，官方全部函数AST完全相同。 ... ok
+test_fresh_index (test_faiss_runtime.FaissTests)
+每批新索引，允许最后一个小批次，拒绝脏索引。 ... ok
+test_resource_lifetime (test_faiss_runtime.FaissTests)
+原版每批新建，优化版相同线程只创建一次。 ... ok
+test_training_loop (test_faiss_runtime.FaissTests)
+完整运行的训练、损失与PMA主体不变；小测截断单独剔除。 ... ok
+test_aggregation_unchanged (test_final_protocol.FinalProtocolTests)
+固定八视图沿用概率平方后最大值规则，禁止换成均值。 ... ok
+test_command (test_final_protocol.FinalProtocolTests)
+正式运行必须保留完整数据和预训练独立起点。 ... ok
+test_modes (test_final_protocol.FinalProtocolTests)
+四模式组成历史读取与资源复用的二乘二消融。 ... ok
+test_training_unchanged (test_final_protocol.FinalProtocolTests)
+正式入口的适应循环与已验证资源复用入口逐项相同。 ... ok
+test_no_read (test_history.HistoryTests)
+no-history适应时连get_all也不调用。 ... ok
+test_quality_readonly (test_history.HistoryTests)
+诊断计数正确，不修改标签、输入和全局随机状态。 ... ok
+test_selection (test_history.HistoryTests)
+原版返回相同对象，适应禁用历史但最终评估不改变。 ... ok
+test_broadcast (test_image_graph_replay.ImageGraphTests)
+一个原图类别必须恰好映射回8个原位置。 ... ok
+test_fresh_dataset (test_image_graph_replay.ImageGraphTests)
+每次新建容器，硬标签回写不改变缓存原始概率。 ... ok
+test_fusion_order (test_image_graph_replay.ImageGraphTests)
+两张图的视图只能在各自块内算术平均，保持float32。 ... ok
+test_invalid (test_image_graph_replay.ImageGraphTests)
+不完整的视图块不能静默跨原图混合。 ... ok
+test_neighbor_self (test_image_graph_replay.ImageGraphTests)
+把自身放在第二列，验证同图非自环比例不会误判。 ... ok
+test_score_pool_not_vote (test_image_graph_replay.ImageGraphTests)
+分数均值控制不同于多数投票，避免混淆两个机制。 ... ok
+test_ambiguous_interface_rejected (test_metric_hook.HookTests)
+接口变化不静默接到错误位置，源码有唯一匹配断言。 ... ok
+test_ast_search_matrix (test_metric_hook.HookTests)
+真实加载器仅改变PLCA局部X，dataset中的原特征不变。 ... ok
+test_real_timing_wrappers (test_metric_hook.HookTests)
+真实计时AST包含嵌套with，加载器必须只注入一次。 ... ok
+test_bypass_and_shape (test_no_plca.NoPLCATests)
+适应repeat被覆盖为0，其余参数与概率对象保持不变。 ... ok
+test_loss_interface (test_no_plca.NoPLCATests)
+原交叉熵和KL公式接受同形状软目标，保持有效梯度。 ... ok
+test_no_hardening (test_no_plca.NoPLCATests)
+意外硬化或形状错位必须被拒绝。 ... ok
+test_nested_and_rng (test_profiling.ProfilingTests)
+排他时间求和不重叠，记录过程不消费任何随机数。 ... ok
+test_reversible (test_profiling.ProfilingTests)
+还原全部计时作用域后严格等于官方算法AST。 ... ok
+test_target (test_profiling.ProfilingTests)
+Hard-only标签与现有函数完全相同，最终评估不硬化。 ... ok
+test_cold_then_history (test_prototype_integration.IntegrationTests)
+本批只能读取前批原型，当前新增支持不得泄漏至本批图。 ... ok
+test_disabled_equal_original (test_prototype_integration.IntegrationTests)
+关闭时真实入口对图历史读取行为一致。 ... ok
+test_empty_full_and_fifo (test_random_admission.RandomTests)
+零配额、全接收、非整组容量沿用原 FIFO。 ... ok
+test_global_random_unchanged (test_random_admission.RandomTests)
+Python、NumPy 和 Torch 全局随机状态均保持原样。 ... ok
+test_group_mapping (test_random_admission.RandomTests)
+入库条目恰好是选中原图的八个视图且顺序不变。 ... ok
+test_reproducible (test_random_admission.RandomTests)
+同一个独立随机种子获得相同选择序列。 ... ok
+test_covariance_control_differs (test_residual_metric.MetricTests)
+普通协方差与组内残差机制确实不同。 ... ok
+test_distance_formula (test_residual_metric.MetricTests)
+独立公式复核二次型距离和正定性。 ... ok
+test_entry_off_guard (test_residual_metric.MetricTests)
+关闭路径仍调用原加载器，新增加载器仅位于开关条件内。 ... ok
+test_faiss_contract_and_knn (test_residual_metric.MetricTests)
+连续float32同维输出，精确L2查询结果与独立二次型排序一致。 ... ok
+test_group_offset_invariance (test_residual_metric.MetricTests)
+原图之间平移不影响残差估计，以单位阵探针独立验证线性映射。 ... ok
+test_invalid (test_residual_metric.MetricTests)
+拒绝缺失视图、NaN及非法矩阵参数。 ... ok
+test_isotropic_shrink (test_residual_metric.MetricTests)
+完全向单位阵收缩时恢复欧氏距离。 ... ok
+test_no_mutation_determinism (test_residual_metric.MetricTests)
+不污染原模型特征，不改变NumPy随机状态。 ... ok
+test_off_identity (test_residual_metric.MetricTests)
+关闭时不复制、不改变类型或数值。 ... ok
+test_rank_deficient (test_residual_metric.MetricTests)
+低秩且维度高于样本数时仍有限。 ... ok
+test_zero_residual (test_residual_metric.MetricTests)
+无视图波动时退化欧氏距离。 ... ok
+test_accept (test_target_policies.TargetTests)
+低置信冲突被6/8多数支持时接受。 ... ok
+test_group_index (test_target_policies.TargetTests)
+相邻原图具有相反多数类，支持度不会串组。 ... ok
+test_hardening (test_target_policies.TargetTests)
+每视图独立argmax，保持矩阵形状与float32。 ... ok
+test_immutable_rng (test_target_policies.TargetTests)
+计算不改变输入和全局Python/NumPy随机源。 ... ok
+test_no_conflict (test_target_policies.TargetTests)
+相同标签不算作纠错或门控接受。 ... ok
+test_partial_batch_and_shapes (test_target_policies.TargetTests)
+单原图不满批次可用，残缺视图组拒绝。 ... ok
+test_probability_boundary (test_target_policies.TargetTests)
+置信度恰等于0.8按预先规定规则拒绝。 ... ok
+test_protect_confident (test_target_policies.TargetTests)
+高置信原预测冲突受到保护。 ... ok
+test_reject_unsupported (test_target_policies.TargetTests)
+5/8支持不足时拒绝提议。 ... ok
+test_final_evaluation_unchanged (test_target_runtime.RuntimeTests)
+repeat=0最终评估不能套用硬化或选择性目标。 ... ok
+test_hard_only (test_target_runtime.RuntimeTests)
+原始软标签仅硬化，特征与soft_labels保持原对象。 ... ok
+test_selective (test_target_runtime.RuntimeTests)
+保留PLCA执行，门控不用真值即可接受两次提议。 ... ok
+
+----------------------------------------------------------------------
+Ran 94 tests in 0.681s
+
+OK

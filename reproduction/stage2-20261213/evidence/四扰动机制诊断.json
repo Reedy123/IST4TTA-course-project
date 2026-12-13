@@ -1,0 +1,58 @@
+{
+  "gaussian_noise": {
+    "prototype_nodes": 9,
+    "positive_current_to_prototype": 740,
+    "positive_prototype_to_current": 448,
+    "prototype_pseudo_changed_fraction": 0.005859375,
+    "residual": {
+      "changed_set_fraction": 0.9990234375,
+      "mean_overlap": 0.8493604473039218
+    },
+    "covariance": {
+      "changed_set_fraction": 0.9970703125,
+      "mean_overlap": 0.8052619485294119
+    }
+  },
+  "motion_blur": {
+    "prototype_nodes": 10,
+    "positive_current_to_prototype": 907,
+    "positive_prototype_to_current": 500,
+    "prototype_pseudo_changed_fraction": 0.001953125,
+    "residual": {
+      "changed_set_fraction": 0.9921875,
+      "mean_overlap": 0.8835401348039218
+    },
+    "covariance": {
+      "changed_set_fraction": 0.99609375,
+      "mean_overlap": 0.8553155637254903
+    }
+  },
+  "fog": {
+    "prototype_nodes": 10,
+    "positive_current_to_prototype": 868,
+    "positive_prototype_to_current": 498,
+    "prototype_pseudo_changed_fraction": 0.0,
+    "residual": {
+      "changed_set_fraction": 0.994140625,
+      "mean_overlap": 0.8689874387254903
+    },
+    "covariance": {
+      "changed_set_fraction": 1.0,
+      "mean_overlap": 0.8394799325980393
+    }
+  },
+  "jpeg_compression": {
+    "prototype_nodes": 10,
+    "positive_current_to_prototype": 887,
+    "positive_prototype_to_current": 498,
+    "prototype_pseudo_changed_fraction": 0.005859375,
+    "residual": {
+      "changed_set_fraction": 0.9970703125,
+      "mean_overlap": 0.8786764705882355
+    },
+    "covariance": {
+      "changed_set_fraction": 1.0,
+      "mean_overlap": 0.8328354779411766
+    }
+  }
+}

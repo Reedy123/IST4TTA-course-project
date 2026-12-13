@@ -1,0 +1,7 @@
+{
+  "cpu": true,
+  "environment": true,
+  "mechanisms": true,
+  "tail": true,
+  "data": true
+}

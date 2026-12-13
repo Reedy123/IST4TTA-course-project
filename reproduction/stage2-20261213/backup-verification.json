@@ -1,0 +1,262 @@
+{
+  "archive_sha256": "df9ec1e6acaeb488424f00dc3a9c156490d0f4fbacfa4b5cf73f51fbdd760c94",
+  "archive_bytes": 474917536,
+  "all_files_verified": 1221,
+  "all_model_files": 50,
+  "formal_adapted_models": 20,
+  "source_models": 2,
+  "data_files_verified": 12,
+  "status": "PASS",
+  "models": [
+    {
+      "path": "IST-metric-stage2-fixed/data/ModelZoo/Hendrycks2020AugMixWRN.pt",
+      "bytes": 9039237,
+      "sha256": "a39f020c48b3bad58df794b5d3a286724f00b9f026ee22d0e6d1710748599e82"
+    },
+    {
+      "path": "IST-metric-stage2/data/ModelZoo/Hendrycks2020AugMixWRN.pt",
+      "bytes": 9039237,
+      "sha256": "a39f020c48b3bad58df794b5d3a286724f00b9f026ee22d0e6d1710748599e82"
+    },
+    {
+      "path": "ist-stage2-fixed-20261213-r02/exploration/42-fog-Original/WRN-40-2_cifar10-c_fog_5_adapt.pth",
+      "bytes": 9078094,
+      "sha256": "31dd2614131d9c30d23e2deee57ec8d0320d1edfb2f8b9203414699293751e4d"
+    },
+    {
+      "path": "ist-stage2-fixed-20261213-r02/exploration/42-fog-Ours/WRN-40-2_cifar10-c_fog_5_adapt.pth",
+      "bytes": 9078094,
+      "sha256": "4bd3f32ad7ca6a9b346be99cf3c2d0a9a1f54da9f1bd1314d14ab5789f039620"
+    },
+    {
+      "path": "ist-stage2-fixed-20261213-r02/exploration/42-fog-Ours-Covariance/WRN-40-2_cifar10-c_fog_5_adapt.pth",
+      "bytes": 9078094,
+      "sha256": "9a8f45578831f75330e3e50f3274c4d5b8a8858bab48c22f8f78be6e14319895"
+    },
+    {
+      "path": "ist-stage2-fixed-20261213-r02/exploration/42-fog-Ours-Prototype/WRN-40-2_cifar10-c_fog_5_adapt.pth",
+      "bytes": 9078094,
+      "sha256": "ae6b3f6d3df215b4ef301baa26ec6a6b63e11f47d0bfcfa7583474768d87c2a0"
+    },
+    {
+      "path": "ist-stage2-fixed-20261213-r02/exploration/42-fog-Ours-Residual/WRN-40-2_cifar10-c_fog_5_adapt.pth",
+      "bytes": 9078094,
+      "sha256": "522e5f9728389bcb47a8043fa33f815b61ed4031d47917479c469bc1c5d67926"
+    },
+    {
+      "path": "ist-stage2-fixed-20261213-r02/exploration/42-gaussian_noise-Original/WRN-40-2_cifar10-c_gaussian_noise_5_adapt.pth",
+      "bytes": 9080677,
+      "sha256": "fd1247ec117979abff02369465b47c38fa9eac0a2cd3ded86ef467a155e5cfc1"
+    },
+    {
+      "path": "ist-stage2-fixed-20261213-r02/exploration/42-gaussian_noise-Ours/WRN-40-2_cifar10-c_gaussian_noise_5_adapt.pth",
+      "bytes": 9080677,
+      "sha256": "bdbdf203ab43f4b4fd56e3fec92c6d0b2680b2e22af20f534a16e7711ac6f5c8"
+    },
+    {
+      "path": "ist-stage2-fixed-20261213-r02/exploration/42-gaussian_noise-Ours-Covariance/WRN-40-2_cifar10-c_gaussian_noise_5_adapt.pth",
+      "bytes": 9080677,
+      "sha256": "c8b2b7ec1a8359e7a09d8a1bc4ee88a8801e98d1167c0728efad16d8c2b6cabe"
+    },
+    {
+      "path": "ist-stage2-fixed-20261213-r02/exploration/42-gaussian_noise-Ours-Prototype/WRN-40-2_cifar10-c_gaussian_noise_5_adapt.pth",
+      "bytes": 9080677,
+      "sha256": "b07c4d54cc7faf00beba32181f7e37520835218d6cff73c1b8de0ad2e9d1f616"
+    },
+    {
+      "path": "ist-stage2-fixed-20261213-r02/exploration/42-gaussian_noise-Ours-Residual/WRN-40-2_cifar10-c_gaussian_noise_5_adapt.pth",
+      "bytes": 9080677,
+      "sha256": "29b924341c955547f5277d4a2d481c041833830675f1070c5706e6bf72b77d94"
+    },
+    {
+      "path": "ist-stage2-fixed-20261213-r02/exploration/42-jpeg_compression-Original/WRN-40-2_cifar10-c_jpeg_compression_5_adapt.pth",
+      "bytes": 9081135,
+      "sha256": "aa8cd60adfc453ffe1cab1e99479d1948a2fa34551a57fe764186230254cdd64"
+    },
+    {
+      "path": "ist-stage2-fixed-20261213-r02/exploration/42-jpeg_compression-Ours/WRN-40-2_cifar10-c_jpeg_compression_5_adapt.pth",
+      "bytes": 9081135,
+      "sha256": "c1e7617be084697daf2c1c4a57ec2e32b97b31adc16ecddb95def4fe19fa2296"
+    },
+    {
+      "path": "ist-stage2-fixed-20261213-r02/exploration/42-jpeg_compression-Ours-Covariance/WRN-40-2_cifar10-c_jpeg_compression_5_adapt.pth",
+      "bytes": 9081135,
+      "sha256": "46d7080feb08a947a0ee4f43814c8fad557cd88c2d392eb36645c4afb630c61a"
+    },
+    {
+      "path": "ist-stage2-fixed-20261213-r02/exploration/42-jpeg_compression-Ours-Prototype/WRN-40-2_cifar10-c_jpeg_compression_5_adapt.pth",
+      "bytes": 9081135,
+      "sha256": "71da46c7f34a5de7fe89f6e741e62c7813e62c25b5435902941b2ee93f6dc5df"
+    },
+    {
+      "path": "ist-stage2-fixed-20261213-r02/exploration/42-jpeg_compression-Ours-Residual/WRN-40-2_cifar10-c_jpeg_compression_5_adapt.pth",
+      "bytes": 9081135,
+      "sha256": "a4a67c7a09b6544989b5fdfd5445627e2d99305d0711bc5a63558ac913fd5197"
+    },
+    {
+      "path": "ist-stage2-fixed-20261213-r02/exploration/42-motion_blur-Original/WRN-40-2_cifar10-c_motion_blur_5_adapt.pth",
+      "bytes": 9079990,
+      "sha256": "e35a74bde660f1d907c46096a48fed49b6c800379522f456452f1a648d974079"
+    },
+    {
+      "path": "ist-stage2-fixed-20261213-r02/exploration/42-motion_blur-Ours/WRN-40-2_cifar10-c_motion_blur_5_adapt.pth",
+      "bytes": 9079990,
+      "sha256": "8b66bc0cb7e19fbeb70af3beacf9e4bfe31a9d72b60ecc0236e0c497904b9640"
+    },
+    {
+      "path": "ist-stage2-fixed-20261213-r02/exploration/42-motion_blur-Ours-Covariance/WRN-40-2_cifar10-c_motion_blur_5_adapt.pth",
+      "bytes": 9079990,
+      "sha256": "23c6efa22b5616373c6a1e9ea4488c60d87cdc478d825b5694612e586202fae3"
+    },
+    {
+      "path": "ist-stage2-fixed-20261213-r02/exploration/42-motion_blur-Ours-Prototype/WRN-40-2_cifar10-c_motion_blur_5_adapt.pth",
+      "bytes": 9079990,
+      "sha256": "fc3869b9139d72aa13367b36a1e91325eee5f0c179a2b2c7be98758f56b7fe7f"
+    },
+    {
+      "path": "ist-stage2-fixed-20261213-r02/exploration/42-motion_blur-Ours-Residual/WRN-40-2_cifar10-c_motion_blur_5_adapt.pth",
+      "bytes": 9079990,
+      "sha256": "cebfe982f38383050fcf97b8c569755d47bb45def2b28222100ee7881d9ae39d"
+    },
+    {
+      "path": "ist-stage2-fixed-20261213-r02/scene-diagnostics/fog/Ours/WRN-40-2_cifar10-c_fog_5_adapt.pth",
+      "bytes": 9078094,
+      "sha256": "5e76caac9c2b3b65525461307a4249618375c3adde7df49ac4b690988a2ec4ec"
+    },
+    {
+      "path": "ist-stage2-fixed-20261213-r02/scene-diagnostics/fog/Ours-Covariance/WRN-40-2_cifar10-c_fog_5_adapt.pth",
+      "bytes": 9078094,
+      "sha256": "054b4390656e1bf13afc25533ade2cd886fb01683ce670103920eb77bf85c335"
+    },
+    {
+      "path": "ist-stage2-fixed-20261213-r02/scene-diagnostics/fog/Ours-Prototype/WRN-40-2_cifar10-c_fog_5_adapt.pth",
+      "bytes": 9078094,
+      "sha256": "5e76caac9c2b3b65525461307a4249618375c3adde7df49ac4b690988a2ec4ec"
+    },
+    {
+      "path": "ist-stage2-fixed-20261213-r02/scene-diagnostics/fog/Ours-Residual/WRN-40-2_cifar10-c_fog_5_adapt.pth",
+      "bytes": 9078094,
+      "sha256": "4790fc554209dda310852bf1c8d9a91535efc6714e153ba8bea28c702862515c"
+    },
+    {
+      "path": "ist-stage2-fixed-20261213-r02/scene-diagnostics/jpeg_compression/Ours/WRN-40-2_cifar10-c_jpeg_compression_5_adapt.pth",
+      "bytes": 9081135,
+      "sha256": "984482f4a76e570c3445e954b31398af016d45335501a8ddd0821a4807f9861f"
+    },
+    {
+      "path": "ist-stage2-fixed-20261213-r02/scene-diagnostics/jpeg_compression/Ours-Covariance/WRN-40-2_cifar10-c_jpeg_compression_5_adapt.pth",
+      "bytes": 9081135,
+      "sha256": "7c58077af8836331056b61b3ba00eedec33a37804b6de2103cfa76c69e79b7b4"
+    },
+    {
+      "path": "ist-stage2-fixed-20261213-r02/scene-diagnostics/jpeg_compression/Ours-Prototype/WRN-40-2_cifar10-c_jpeg_compression_5_adapt.pth",
+      "bytes": 9081135,
+      "sha256": "26b213ab33bc871e802c63f8d07476d00140c7ef46e4791926a22a616784dc46"
+    },
+    {
+      "path": "ist-stage2-fixed-20261213-r02/scene-diagnostics/jpeg_compression/Ours-Residual/WRN-40-2_cifar10-c_jpeg_compression_5_adapt.pth",
+      "bytes": 9081135,
+      "sha256": "cc95e15cc611e52f76afa7ab93f3ddd8995229f6e045f85e786aafd6941da4e2"
+    },
+    {
+      "path": "ist-stage2-fixed-20261213-r02/scene-diagnostics/motion_blur/Ours/WRN-40-2_cifar10-c_motion_blur_5_adapt.pth",
+      "bytes": 9079990,
+      "sha256": "ea625ba0e1a556c2519bfbf67604acf5a1f0af49cbf8b7a03204fac235b062d1"
+    },
+    {
+      "path": "ist-stage2-fixed-20261213-r02/scene-diagnostics/motion_blur/Ours-Covariance/WRN-40-2_cifar10-c_motion_blur_5_adapt.pth",
+      "bytes": 9079990,
+      "sha256": "ac293f1c696b5c6c6e3bbcd13c60843c7364dbdf05f8469171a6d9300321757a"
+    },
+    {
+      "path": "ist-stage2-fixed-20261213-r02/scene-diagnostics/motion_blur/Ours-Prototype/WRN-40-2_cifar10-c_motion_blur_5_adapt.pth",
+      "bytes": 9079990,
+      "sha256": "811945bc81135149d35feaaa319937f8a30896dd51ec172ed167ffe5c6d3ba2f"
+    },
+    {
+      "path": "ist-stage2-fixed-20261213-r02/scene-diagnostics/motion_blur/Ours-Residual/WRN-40-2_cifar10-c_motion_blur_5_adapt.pth",
+      "bytes": 9079990,
+      "sha256": "db9cd78725d63c99837805855b5bb5c86dd28197fe2a0a161c6181f95dff8465"
+    },
+    {
+      "path": "ist-stage2-fixed-20261213-r02/smoke/Original/WRN-40-2_cifar10-c_gaussian_noise_5_adapt.pth",
+      "bytes": 9080677,
+      "sha256": "74fe2216047434453dc3740f07150939d54ebdeb31cf8956e409e6b2f3a53c76"
+    },
+    {
+      "path": "ist-stage2-fixed-20261213-r02/smoke/Ours/WRN-40-2_cifar10-c_gaussian_noise_5_adapt.pth",
+      "bytes": 9080677,
+      "sha256": "1ffff0ebf22f1196d4ade614ea2ab988b8af78e6030407b520d603f1ef8d164d"
+    },
+    {
+      "path": "ist-stage2-fixed-20261213-r02/smoke/Ours-Covariance/WRN-40-2_cifar10-c_gaussian_noise_5_adapt.pth",
+      "bytes": 9080677,
+      "sha256": "f48d1ba9c2bc49adb1577b1a905ba0132f0cbb1838b65d7cd92715a9657de55b"
+    },
+    {
+      "path": "ist-stage2-fixed-20261213-r02/smoke/Ours-Prototype/WRN-40-2_cifar10-c_gaussian_noise_5_adapt.pth",
+      "bytes": 9080677,
+      "sha256": "7ab790bb64af23694f36ada244b5cbdf7fe371ef86221414e53b54a496fe9fad"
+    },
+    {
+      "path": "ist-stage2-fixed-20261213-r02/smoke/Ours-Residual/WRN-40-2_cifar10-c_gaussian_noise_5_adapt.pth",
+      "bytes": 9080677,
+      "sha256": "ef4b9118a4c6e9b4d90b18b1cef30bb4018a6f867a56aa405db4bc875aee7f23"
+    },
+    {
+      "path": "ist-stage2-fixed-20261213-r02/smoke/off/WRN-40-2_cifar10-c_gaussian_noise_5_adapt.pth",
+      "bytes": 9080677,
+      "sha256": "1ffff0ebf22f1196d4ade614ea2ab988b8af78e6030407b520d603f1ef8d164d"
+    },
+    {
+      "path": "ist-stage2-fixed-20261213-r02/smoke/old/WRN-40-2_cifar10-c_gaussian_noise_5_adapt.pth",
+      "bytes": 9080677,
+      "sha256": "1ffff0ebf22f1196d4ade614ea2ab988b8af78e6030407b520d603f1ef8d164d"
+    },
+    {
+      "path": "ist-stage2-fixed-20261213-r02/tail-r02/Ours/WRN-40-2_cifar10-c_gaussian_noise_5_adapt.pth",
+      "bytes": 9080677,
+      "sha256": "b941aa69570f7eb26869e17938eacabbf71c934d00cdbec526400e3bfc4004ac"
+    },
+    {
+      "path": "ist-stage2-fixed-20261213-r02/tail-r02/Ours-Covariance/WRN-40-2_cifar10-c_gaussian_noise_5_adapt.pth",
+      "bytes": 9080677,
+      "sha256": "e97467f56a6e33559ee2ef43f08dea93428143433bc57e8c307e54409cb30b93"
+    },
+    {
+      "path": "ist-stage2-fixed-20261213-r02/tail-r02/Ours-Prototype/WRN-40-2_cifar10-c_gaussian_noise_5_adapt.pth",
+      "bytes": 9080677,
+      "sha256": "d51385ff92075a120b98836162f85fde1cb4203d354633c6766569205920747e"
+    },
+    {
+      "path": "ist-stage2-fixed-20261213-r02/tail-r02/Ours-Residual/WRN-40-2_cifar10-c_gaussian_noise_5_adapt.pth",
+      "bytes": 9080677,
+      "sha256": "2bab55e76aacc945e1a572fd9bdad897f26301ef7fd151ab71394bd68b4dd225"
+    },
+    {
+      "path": "ist-stage2-20261213-smoke/Original/WRN-40-2_cifar10-c_gaussian_noise_5_adapt.pth",
+      "bytes": 9080677,
+      "sha256": "74fe2216047434453dc3740f07150939d54ebdeb31cf8956e409e6b2f3a53c76"
+    },
+    {
+      "path": "ist-stage2-20261213-smoke/Ours/WRN-40-2_cifar10-c_gaussian_noise_5_adapt.pth",
+      "bytes": 9080677,
+      "sha256": "1ffff0ebf22f1196d4ade614ea2ab988b8af78e6030407b520d603f1ef8d164d"
+    },
+    {
+      "path": "ist-stage2-20261213-smoke/Ours-Prototype/WRN-40-2_cifar10-c_gaussian_noise_5_adapt.pth",
+      "bytes": 9080677,
+      "sha256": "7ab790bb64af23694f36ada244b5cbdf7fe371ef86221414e53b54a496fe9fad"
+    },
+    {
+      "path": "ist-stage2-20261213-smoke/off/WRN-40-2_cifar10-c_gaussian_noise_5_adapt.pth",
+      "bytes": 9080677,
+      "sha256": "1ffff0ebf22f1196d4ade614ea2ab988b8af78e6030407b520d603f1ef8d164d"
+    },
+    {
+      "path": "ist-stage2-20261213-smoke/old/WRN-40-2_cifar10-c_gaussian_noise_5_adapt.pth",
+      "bytes": 9080677,
+      "sha256": "1ffff0ebf22f1196d4ade614ea2ab988b8af78e6030407b520d603f1ef8d164d"
+    }
+  ]
+}
