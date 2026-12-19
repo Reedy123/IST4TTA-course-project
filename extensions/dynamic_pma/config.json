@@ -1,0 +1,4 @@
+{
+  "seed": 42,
+  "cases": ["gaussian_noise", "motion_blur", "fog", "jpeg_compression"]
+}
