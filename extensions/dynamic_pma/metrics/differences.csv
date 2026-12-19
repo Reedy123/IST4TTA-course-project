@@ -1,0 +1,5 @@
+﻿case,model,index,label,history,replay
+gaussian_noise,Ours,1370,9,1,9
+fog,Original,1299,7,0,7
+fog,Original,6750,4,3,6
+fog,Original,8788,5,5,3

@@ -1,0 +1,9 @@
+﻿case,model,history_pct,replay_pct,changed,fixed,lost
+gaussian_noise,Original,87.12,87.12,0,0,0
+gaussian_noise,Ours,87.1,87.11,1,1,0
+motion_blur,Original,92.59,92.59,0,0,0
+motion_blur,Ours,92.53,92.53,0,0,0
+fog,Original,90.16,90.16,3,1,1
+fog,Ours,90.11,90.11,0,0,0
+jpeg_compression,Original,87.39,87.39,0,0,0
+jpeg_compression,Ours,87.36,87.36,0,0,0
