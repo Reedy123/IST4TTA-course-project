@@ -1,0 +1,401 @@
+{
+  "main": [
+    {
+      "dataset": "cars",
+      "method": "asta",
+      "seed": 0,
+      "top1": 0.6403432488441467,
+      "corrected_top1": 0.46300211548805237,
+      "original_top1": 0.6369854211807251,
+      "pseudo_err": 0.35965675115585327
+    },
+    {
+      "dataset": "cars",
+      "method": "asta",
+      "seed": 1,
+      "top1": 0.6384778022766113,
+      "corrected_top1": 0.4605148732662201,
+      "original_top1": 0.637358546257019,
+      "pseudo_err": 0.36152219772338867
+    },
+    {
+      "dataset": "cars",
+      "method": "asta",
+      "seed": 2,
+      "top1": 0.6405919790267944,
+      "corrected_top1": 0.4616341292858124,
+      "original_top1": 0.6372341513633728,
+      "pseudo_err": 0.35940802097320557
+    },
+    {
+      "dataset": "cars",
+      "method": "ist",
+      "seed": 0,
+      "top1": 0.6348713040351868,
+      "corrected_top1": 0.6348713040351868,
+      "original_top1": 0.637358546257019,
+      "pseudo_err": 0.3651287257671356
+    },
+    {
+      "dataset": "cars",
+      "method": "ist",
+      "seed": 1,
+      "top1": 0.6292749643325806,
+      "corrected_top1": 0.6292749643325806,
+      "original_top1": 0.6382290720939636,
+      "pseudo_err": 0.37072503566741943
+    },
+    {
+      "dataset": "cars",
+      "method": "ist",
+      "seed": 2,
+      "top1": 0.6322596669197083,
+      "corrected_top1": 0.6322596669197083,
+      "original_top1": 0.6388508677482605,
+      "pseudo_err": 0.36774033308029175
+    },
+    {
+      "dataset": "cars",
+      "method": "simpaug",
+      "seed": 0,
+      "top1": 0.6379803419113159,
+      "corrected_top1": null,
+      "original_top1": 0.637358546257019,
+      "pseudo_err": 0.3620196580886841
+    },
+    {
+      "dataset": "cars",
+      "method": "zeroshot",
+      "seed": 0,
+      "top1": 0.637358546257019,
+      "corrected_top1": null,
+      "original_top1": 0.637358546257019,
+      "pseudo_err": null
+    },
+    {
+      "dataset": "cifar100",
+      "method": "asta",
+      "seed": 0,
+      "top1": 0.6812999844551086,
+      "corrected_top1": 0.6978999972343445,
+      "original_top1": 0.6837000250816345,
+      "pseudo_err": 0.31869998574256897
+    },
+    {
+      "dataset": "cifar100",
+      "method": "asta",
+      "seed": 1,
+      "top1": 0.6820999979972839,
+      "corrected_top1": 0.7031000256538391,
+      "original_top1": 0.6840999722480774,
+      "pseudo_err": 0.31790000200271606
+    },
+    {
+      "dataset": "cifar100",
+      "method": "asta",
+      "seed": 2,
+      "top1": 0.6844000220298767,
+      "corrected_top1": 0.7017999887466431,
+      "original_top1": 0.6840999722480774,
+      "pseudo_err": 0.3156000077724457
+    },
+    {
+      "dataset": "cifar100",
+      "method": "ist",
+      "seed": 0,
+      "top1": 0.7217000126838684,
+      "corrected_top1": 0.7218000292778015,
+      "original_top1": 0.7111999988555908,
+      "pseudo_err": 0.2782999873161316
+    },
+    {
+      "dataset": "cifar100",
+      "method": "ist",
+      "seed": 1,
+      "top1": 0.7235000133514404,
+      "corrected_top1": 0.7236999869346619,
+      "original_top1": 0.7110999822616577,
+      "pseudo_err": 0.27649998664855957
+    },
+    {
+      "dataset": "cifar100",
+      "method": "ist",
+      "seed": 2,
+      "top1": 0.722599983215332,
+      "corrected_top1": 0.7228000164031982,
+      "original_top1": 0.7099999785423279,
+      "pseudo_err": 0.2773999869823456
+    },
+    {
+      "dataset": "cifar100",
+      "method": "simpaug",
+      "seed": 0,
+      "top1": 0.6937000155448914,
+      "corrected_top1": null,
+      "original_top1": 0.6840000152587891,
+      "pseudo_err": 0.30630001425743103
+    },
+    {
+      "dataset": "cifar100",
+      "method": "zeroshot",
+      "seed": 0,
+      "top1": 0.6840000152587891,
+      "corrected_top1": null,
+      "original_top1": 0.6840000152587891,
+      "pseudo_err": null
+    },
+    {
+      "dataset": "cifar10",
+      "method": "asta",
+      "seed": 0,
+      "top1": 0.8949000239372253,
+      "corrected_top1": 0.9222999811172485,
+      "original_top1": 0.9009000062942505,
+      "pseudo_err": 0.10509999841451645
+    },
+    {
+      "dataset": "cifar10",
+      "method": "asta",
+      "seed": 1,
+      "top1": 0.8944000005722046,
+      "corrected_top1": 0.9236000180244446,
+      "original_top1": 0.9009000062942505,
+      "pseudo_err": 0.10559999942779541
+    },
+    {
+      "dataset": "cifar10",
+      "method": "asta",
+      "seed": 2,
+      "top1": 0.8949999809265137,
+      "corrected_top1": 0.9228000044822693,
+      "original_top1": 0.9009000062942505,
+      "pseudo_err": 0.10499999672174454
+    },
+    {
+      "dataset": "cifar10",
+      "method": "ist",
+      "seed": 0,
+      "top1": 0.9142000079154968,
+      "corrected_top1": 0.9142000079154968,
+      "original_top1": 0.9126999974250793,
+      "pseudo_err": 0.08579999953508377
+    },
+    {
+      "dataset": "cifar10",
+      "method": "ist",
+      "seed": 1,
+      "top1": 0.916100025177002,
+      "corrected_top1": 0.916100025177002,
+      "original_top1": 0.9128000140190125,
+      "pseudo_err": 0.08389999717473984
+    },
+    {
+      "dataset": "cifar10",
+      "method": "ist",
+      "seed": 2,
+      "top1": 0.9164000153541565,
+      "corrected_top1": 0.9164000153541565,
+      "original_top1": 0.9140999913215637,
+      "pseudo_err": 0.0835999995470047
+    },
+    {
+      "dataset": "cifar10",
+      "method": "simpaug",
+      "seed": 0,
+      "top1": 0.9025999903678894,
+      "corrected_top1": null,
+      "original_top1": 0.9009000062942505,
+      "pseudo_err": 0.09740000218153
+    },
+    {
+      "dataset": "cifar10",
+      "method": "zeroshot",
+      "seed": 0,
+      "top1": 0.9009000062942505,
+      "corrected_top1": null,
+      "original_top1": 0.9009000062942505,
+      "pseudo_err": null
+    },
+    {
+      "dataset": "food101",
+      "method": "asta",
+      "seed": 0,
+      "top1": 0.8824950456619263,
+      "corrected_top1": 0.6436039805412292,
+      "original_top1": 0.8823366165161133,
+      "pseudo_err": 0.11750494688749313
+    },
+    {
+      "dataset": "food101",
+      "method": "asta",
+      "seed": 1,
+      "top1": 0.8832871317863464,
+      "corrected_top1": 0.6436435580253601,
+      "original_top1": 0.8822178244590759,
+      "pseudo_err": 0.11671286821365356
+    },
+    {
+      "dataset": "food101",
+      "method": "asta",
+      "seed": 2,
+      "top1": 0.883049488067627,
+      "corrected_top1": 0.6438812017440796,
+      "original_top1": 0.8822970390319824,
+      "pseudo_err": 0.11695049703121185
+    },
+    {
+      "dataset": "food101",
+      "method": "ist",
+      "seed": 0,
+      "top1": 0.8838812112808228,
+      "corrected_top1": 0.8662970066070557,
+      "original_top1": 0.8834851384162903,
+      "pseudo_err": 0.11611881107091904
+    },
+    {
+      "dataset": "food101",
+      "method": "ist",
+      "seed": 1,
+      "top1": 0.8836039900779724,
+      "corrected_top1": 0.8650296926498413,
+      "original_top1": 0.8827722668647766,
+      "pseudo_err": 0.11639603972434998
+    },
+    {
+      "dataset": "food101",
+      "method": "ist",
+      "seed": 2,
+      "top1": 0.8833663463592529,
+      "corrected_top1": 0.8642376065254211,
+      "original_top1": 0.8821782469749451,
+      "pseudo_err": 0.11663366109132767
+    },
+    {
+      "dataset": "food101",
+      "method": "simpaug",
+      "seed": 0,
+      "top1": 0.8823366165161133,
+      "corrected_top1": null,
+      "original_top1": 0.8824158310890198,
+      "pseudo_err": 0.11766336858272552
+    },
+    {
+      "dataset": "food101",
+      "method": "zeroshot",
+      "seed": 0,
+      "top1": 0.8824158310890198,
+      "corrected_top1": null,
+      "original_top1": 0.8824158310890198,
+      "pseudo_err": null
+    }
+  ],
+  "matched_ablation": [
+    {
+      "config": "matched_base",
+      "dataset": "cars",
+      "top1": 0.6381047368049622,
+      "corrected_top1": 0.6379803419113159
+    },
+    {
+      "config": "matched_base",
+      "dataset": "cifar10",
+      "top1": 0.9024999737739563,
+      "corrected_top1": 0.9024999737739563
+    },
+    {
+      "config": "no_M1",
+      "dataset": "cars",
+      "top1": 0.6403432488441467,
+      "corrected_top1": 0.4158686697483063
+    },
+    {
+      "config": "no_M1",
+      "dataset": "cifar10",
+      "top1": 0.8949999809265137,
+      "corrected_top1": 0.9124000072479248
+    },
+    {
+      "config": "no_M2",
+      "dataset": "cars",
+      "top1": 0.6381047368049622,
+      "corrected_top1": 0.2580524682998657
+    },
+    {
+      "config": "no_M2",
+      "dataset": "cifar10",
+      "top1": 0.9024999737739563,
+      "corrected_top1": 0.9024999737739563
+    },
+    {
+      "config": "no_M3",
+      "dataset": "cars",
+      "top1": 0.6404675841331482,
+      "corrected_top1": 0.6470588445663452
+    },
+    {
+      "config": "no_M3",
+      "dataset": "cifar10",
+      "top1": 0.8949999809265137,
+      "corrected_top1": 0.9052000045776367
+    },
+    {
+      "config": "asta_full",
+      "dataset": "cars",
+      "top1": 0.640094518661499,
+      "corrected_top1": 0.22932471334934235
+    },
+    {
+      "config": "asta_full",
+      "dataset": "cifar10",
+      "top1": 0.8950999975204468,
+      "corrected_top1": 0.9193000197410583
+    }
+  ],
+  "official_style": [
+    {
+      "dataset": "cars",
+      "method": "asta",
+      "top1": 0.640094518661499,
+      "corrected_top1": 0.22932471334934235,
+      "bank_entries": "all",
+      "entries_per_batch": 512,
+      "first_prop_step": 0,
+      "n_prop": 126
+    },
+    {
+      "dataset": "cars",
+      "method": "ist",
+      "top1": 0.6371098160743713,
+      "corrected_top1": 0.5621191263198853,
+      "bank_entries": "all",
+      "entries_per_batch": 512,
+      "first_prop_step": 19,
+      "n_prop": 107
+    },
+    {
+      "dataset": "cifar10",
+      "method": "asta",
+      "top1": 0.8950999975204468,
+      "corrected_top1": 0.9193000197410583,
+      "bank_entries": "all",
+      "entries_per_batch": 512,
+      "first_prop_step": 0,
+      "n_prop": 157
+    },
+    {
+      "dataset": "cifar10",
+      "method": "ist",
+      "top1": 0.9175000190734863,
+      "corrected_top1": 0.930400013923645,
+      "bank_entries": "all",
+      "entries_per_batch": 512,
+      "first_prop_step": 19,
+      "n_prop": 138
+    }
+  ],
+  "counts": {
+    "main_json": 32,
+    "matched_ablation_json": 8,
+    "official_style_json": 4
+  }
+}

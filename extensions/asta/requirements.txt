@@ -1,0 +1,38 @@
+# ============================================================
+# 依赖说明
+#
+# 在 RTX 4090D / CUDA 11.8 服务器上请直接用 setup_server.sh 部署，
+# 它会用 conda 精确安装 torch==2.1.2+cu118 / torchvision==0.16.2，
+# 再装下面这些纯 Python 依赖。不要在这里改 torch 版本：
+#   - torch>=2.6 会让 clip.load() 因 weights_only=True 失败
+#   - torch 1.13.1+cu117 在 sm_89 上只靠 PTX JIT，性能差
+# ============================================================
+
+# ---- PyTorch：由 setup_server.sh 用 conda 安装，勿用 pip 覆盖 ----
+# torch==2.1.2
+# torchvision==0.16.2
+
+# ---- 纯 Python 依赖（setup_server.sh 安装的就是这几个）----
+# openai-clip 仍导入 pkg_resources；setuptools>=81 已移除该模块
+setuptools<81
+numpy>=1.23,<2.0
+scipy>=1.10
+pillow>=9.0
+tqdm>=4.65
+datasets==2.19.2
+timm<1.0
+# datasets 2.19.2 需要 Hugging Face 0.x API；1.x 会把镜像 URL 误当仓库名
+huggingface_hub>=0.21.2,<0.26
+fsspec<=2024.6.1
+ftfy
+regex
+scikit-learn
+pytest>=7.0
+
+# ---- CLIP：由 setup_server.sh 优先从 PyPI 安装 openai-clip，失败时回退 GitHub ----
+# openai-clip
+
+# ---- 可选：GPU 近邻搜索。装不上会自动回退到纯 torch，不阻断运行 ----
+# faiss-gpu-cu11        # CUDA 11.x —— 本镜像用这个
+# faiss-gpu-cu12        # CUDA 12.x
+# faiss-cpu             # 无 GPU 时
