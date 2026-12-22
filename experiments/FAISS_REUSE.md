@@ -8,7 +8,7 @@
 
 ## 为什么只复用资源
 
-原版每批新建资源和索引。资源 Python 构造很便宜，但设备初始化延迟发生在第一次索引创建中。诊断中将 `initializeForDevice(0)` 显式拆出后，已经初始化设备资源的索引创建仅约每批 0.04 ms；因此本轮不增加索引复用/重置的复杂性。
+原版每批新建资源和索引。资源 Python 构造很便宜，但设备初始化延迟发生在第一次索引创建中。诊断中将 `initializeForDevice(0)` 显式拆出后，已经初始化设备资源的索引创建仅约每批 0.04 ms；因此只复用 GPU 资源，每批重新创建索引。
 
 每批新索引必须 `ntotal==0`，add 后必须 `ntotal==当前批视图数`。完整对照记录了全部 79 批计数，包含最后一个 16 原图/128 视图的小批次。跨线程使用缓存会主动拒绝，禁止并发共享同一资源。
 
@@ -16,7 +16,7 @@
 
 - [FAISS GPU 文档](https://github.com/facebookresearch/faiss/wiki/Faiss-on-the-GPU)：支持资源对象复用；CPU NumPy 输入由 add/search 自动搬运；资源带有 CUDA 流、句柄和临时工作区。
 - [v1.7.4 GpuResources.h](https://github.com/facebookresearch/faiss/blob/v1.7.4/faiss/gpu/GpuResources.h)：未显式初始化时按首次需求分配。
-- [v1.7.4 GpuIndexFlat.cu](https://github.com/facebookresearch/faiss/blob/v1.7.4/faiss/gpu/GpuIndexFlat.cu)：Flat 无训练步骤，reset 会清空计数并释放底层存储。本轮不缓存索引，因此无需调用 reset。
+- [v1.7.4 GpuIndexFlat.cu](https://github.com/facebookresearch/faiss/blob/v1.7.4/faiss/gpu/GpuIndexFlat.cu)：Flat 无训练步骤，reset 会清空计数并释放底层存储。这里不缓存索引，因此无需调用 reset。
 
 这是使用 FAISS 原有资源生命周期接口的工程优化，不是新的近邻搜索算法，不应写成算法创新。
 
@@ -59,4 +59,4 @@
   --num_workers 2 --save_model --save_path "$HOME/work/全新结果目录/adaptation"
 ```
 
-原版仅将 `--faiss_mode` 改成 `original`，使用另一个全新保存目录。正式配置和准确评估命令以当次结果目录里的 `command.json`、`evaluation-command.json` 为准；本轮不重复启动这些命令。
+原版仅将 `--faiss_mode` 改成 `original`，使用另一个全新保存目录。正式配置和准确评估命令以当次结果目录里的 `command.json`、`evaluation-command.json` 为准。

@@ -15,7 +15,7 @@ python3 reproduce.py install --prefix ../ist-env --apply
 conda activate "$(cd ../ist-env && pwd)"
 ```
 
-版本和修复前/后证据见[环境说明](../reproduction/environment/README.md)。采用Python3.10.13、torch1.13.1+cu117/torchvision0.14.1+cu117、FAISS GPU1.7.4、MKL2021.4、NumPy1.23.5、SciPy1.10.1；安装器使用修复后的明确包URL和pip来源锁。驱动能力CUDA13.0、torch运行库11.7、FAISS conda Toolkit11.4.1是不同字段，不相互覆盖。新机器安装尚未在本轮实测。
+版本和修复前/后证据见[环境说明](../reproduction/environment/README.md)。采用Python3.10.13、torch1.13.1+cu117/torchvision0.14.1+cu117、FAISS GPU1.7.4、MKL2021.4、NumPy1.23.5、SciPy1.10.1；安装器使用修复后的明确包URL和pip来源锁。驱动能力CUDA13.0、torch运行库11.7、FAISS conda Toolkit11.4.1是不同字段，不相互覆盖。新机器安装尚未实测。
 
 ## 2. 公开数据与权重
 
@@ -74,7 +74,7 @@ python reproduce.py run --smoke --output ../smoke-2x2 --execute
 python reproduce.py run --mode Original --output ../full-original --execute
 python reproduce.py run --mode Ours --output ../full-ours --execute
 python reproduce.py run --output ../full-2x2 --execute
-# 完整180组仅生成计划；本次任务禁止实际重跑。
+# 完整180组仅生成计划；此命令不会启动训练。
 python reproduce.py run --all-180 --output ../new-180-plan
 ```
 
@@ -107,11 +107,11 @@ python reproduce.py summary --root ../full-2x2 --output ../full-summary
 
 生成逐组CSV、方法汇总CSV及JSON。按每个适应随机种子先平均所选扰动，再对种子汇总；只有一个种子时样本标准差留空，不伪造重复。小测只报告流程指标，不输出论文加速宣称。新结果带publication_wrapper、smoke_only及实际硬件标记，不能替换论文/PPT或与历史效率记录混算。
 
-## 6. 原流程仍保留，但不是新同学入口
+## 6. 历史运行脚本
 
 - 原180组总控继续需要旧16组config/results/SHA、旧smoke证明和特定路径；原源码及标签一字不改。
 - 原24执行器还需要正式权重及轨迹逐项一致，复制准确率而非重新评估。没有这些归档不能把小型指标JSON当作模型。
 - 新入口不关闭旧断言，而在独立锁定工作树之外提供包装。完整运行不用小测AST适配；小测改动明确记录，未声称与原正式执行逐位/耗时一致。
 - 旧README验证限制通过独立A工作树解决，发布README可完善但锁定README保持上游原字节。
 
-2026-11-21补充验收：33项CPU测试通过；授权连接恢复后，RTX 3080原环境完成四模式高斯噪声小测（适应256张、初始/最终各评估128张）。诊断后利用率采样尾迹的误拦截已由20db3a8新增工具修复，未改原环境/归档/锁定源码；未重跑正式实验，完整规模和新环境安装仍未验证。详见[验收记录](GPU_SMOKE_ACCEPTANCE.md)。
+2026-11-21补充验收：33项CPU测试通过；RTX 3080原环境完成四模式高斯噪声小测（适应256张、初始/最终各评估128张）。诊断后利用率采样尾迹的误拦截已由20db3a8新增工具修复，未改原环境/归档/锁定源码；未重跑正式实验，完整规模和新环境安装仍未验证。详见[验收记录](GPU_SMOKE_ACCEPTANCE.md)。

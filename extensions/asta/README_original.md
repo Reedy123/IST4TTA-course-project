@@ -1,8 +1,8 @@
 # ASTA — Anchored Self-Training for Test-time Adaptation
 
-CVPR 2024《Improved Self-Training for Test-Time Adaptation》(IST) 的复现与改进。
+> 早期开发记录，包含旧目录和部署示例。当前运行方式和自定义 IST 基线的差异见[实验说明](README.md)。
 
-- **核心论断**：IST 式自训练是**信息封闭**的——回路中所有监督信号都来自模型自己的预测，唯一外部信息是目标域视觉相似度图，因此无法纠正源模型的系统性偏差。
+- **研究假设**：如果相邻图片都被错分为同一类，仅靠邻居投票可能难以纠错。我们尝试引入类别文本特征作为额外参考。
 - **两个可证命题**：
   - **P1** 无锚传播 `Y* = F·Y(0)`，`F=(1−α)(I−αS)⁻¹` 只由视觉图决定，不含独立语义项。
   - **P2** 钳制文本锚 `Y_u* = (I−αS_uu)⁻¹[(1−α)Y0 + α·w·S_ul·Y_l]`，粗体项与初始信念独立，是外部注入信息量的显式表达式。
@@ -20,7 +20,7 @@ asta_project/
 │   ├── data.py          数据集加载 + 现实协议数据流
 │   ├── backends.py      kNN 后端（faiss-gpu → faiss-cpu → torch 三级回退）
 │   ├── graph.py         构图（IST 原始 L2 / ASTA 归一化+互近邻+CSLS）
-│   ├── propagate.py     P1 无锚传播 / P2 锚定传播 / 官方 PLCA 逐行复现
+│   ├── propagate.py     P1 无锚传播 / P2 锚定传播 / 自定义 IST 基线中的 PLCA
 │   ├── memory.py        FIFO 记忆库（IST）/ 时效感知记忆库（ASTA）
 │   ├── aggregate.py     NMS 极值聚合（IST）/ 极值校正软聚合（M2）
 │   ├── losses.py        双向 CE（IST）/ 类先验感知软蒸馏（M3）
@@ -71,11 +71,11 @@ bash scripts/smoke_test.sh    # 145 个测试全绿才算环境没问题
 
 上传方式、数据盘规划、ImageNet 授权、CLIP 权重离线准备、多项目共存、复用已有
 PyTorch 2.7.1 / OpenCLIP 环境、**CUDA 13 驱动 / vGPU 机型选型**、按量计费提醒，
-见 **[DEPLOY.md](DEPLOY.md)**。
+当前部署步骤见[实验说明](README.md)第 2 节。
 
 > 机器上已有别的项目装好了 `PyTorch 2.7.1 + OpenCLIP 2.32.0`？
 > 用 `bash setup_reuse_env.sh <环境名>` 补装依赖，运行加 `--clip-backend open_clip`。
-> 本项目支持 `clip` / `open_clip` 双后端，加载的都是 OpenAI 原始权重，数值等价。
+> 本项目支持 `clip` / `open_clip` 双后端，使用相同来源的 OpenAI 权重，跨后端数值一致性未验证。
 
 手动安装时的命令（以 CUDA 11.8 的 4090D 为例，与脚本等价）：
 
@@ -146,7 +146,7 @@ python scripts/summarize.py --dir results/main
 |---|---|
 | `zeroshot` | 纯 CLIP 零样本，不聚合、不更新 |
 | `simpaug` | 只做 SimpAug 极值聚合，不训练（论文 Ours(SimpAug) 档） |
-| `ist` | 忠实复现官方：FIFO 库 / L2 图 / NMS / 双向 CE / 固定 PMA / fp16 |
+| `ist` | 自定义 IST 基线：FIFO 库 / L2 图 / NMS / 双向 CE / 固定 PMA / fp16 |
 | `asta` | M1 + M2 + M3 |
 
 ### 4.2 现实协议（论文的关键卖点）
@@ -219,7 +219,7 @@ Cars（Stanford Cars，196 个细粒度类）上线后 ASTA 一度崩到 52.10�
 
 ## 五、论文未披露但代码里有的细节（复现发现）
 
-这些都已在代码中参数化，默认值对齐官方实现：
+下表记录早期实现的参数选择。当前基线的入队与更新时点见[实验说明](README.md)第 5 节。
 
 | 项 | 官方代码行为 | 参数位置 | 论文是否披露 |
 |---|---|---|---|

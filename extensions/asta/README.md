@@ -1,13 +1,7 @@
-# extensions/asta — CLIP 上的 ASTA 探索（组员二提交）
+# ASTA：CLIP 上的伪标签纠错实验
 
-本目录是《Improved Self-Training for Test-Time Adaptation》(IST, CVPR 2024) 复现工程中，
-**CLIP 线上 test-time adaptation 的 ASTA 探索**部分的独立工程。
-由组员二独立开发，包含 CLIP 零样本基线、基于 CLIP 的自定义 IST 基线、ASTA 三个改进模块，
-以及全部运行入口、源码、配置、依赖、README 和结果汇总表。
+我们基于 CLIP 比较了零样本分类、自定义 IST 基线和 ASTA，考察语义锚、软聚合和类别先验如何影响伪标签与最终分类。
 
-> 本目录是一个**独立开发的完整工程**，不是原仓库某个文件的补丁。
-> 保留了自己的目录层级和运行入口，未改动 `release/paper-final` 的任何公共文件。
->
 > 本文及归档中的 `ist` / IST 均指**基于 CLIP 的自定义 IST 基线**，不是直接运行官方代码的结果，
 > 也不是课程主工程 WRN/CIFAR-10-C 复现的同协议对照。首次传播、参数更新及评测时点的差异见第 5 节。
 
@@ -33,12 +27,12 @@ extensions/asta/
 │   ├── trainer.py         在线 TTA 主循环（配置、传播、评测口径）
 │   ├── backends.py / transforms.py / utils.py
 ├── experiments/
-│   ├── run_main.py        标准 i.i.d. 主实验入口（本次结果来源）
+│   ├── run_main.py        标准 i.i.d. 主实验入口
 │   ├── run_realistic.py   现实协议（少类/分块/OOD）
 │   ├── run_mechanism.py / run_ablation.py
 ├── scripts/               一键运行 + 汇总脚本（16 个）
-├── tests/                 数学断言及端到端测试（本次修复不重跑训练）
-└── metrics/               结果汇总表（本次提交的新增数据）
+├── tests/                 数学断言及端到端测试（无需完整训练）
+└── metrics/               结果汇总表
     ├── results_main.csv             四数据集主表（IST/ASTA三seed，其余方法seed0）
     ├── results_ablation.csv         5 配置匹配对照
     ├── results_official_style.csv   自定义基线的视图级入队对照
@@ -84,7 +78,7 @@ pip install git+https://github.com/openai/CLIP.git
 | `zeroshot` | **CLIP 零样本基线**：纯 prompt 分类，无视图聚合 | 否 | 否 |
 | `simpaug` | 本工程的 SimpAug 极值聚合基线，借鉴论文的增强聚合思路 | 否 | 否 |
 | `ist` | 基于 CLIP 的自定义 IST 基线：FIFO 库 / L2 图 / NMS 硬标签 / 双向 CE | 是 | 达到本工程阈值后 |
-| `asta` | **本次探索**：M1 语义锚 + M2 软聚合 + M3 类先验（可逐模块关闭） | 是 | 是 |
+| `asta` | M1 语义锚 + M2 软聚合 + M3 类先验（可逐模块关闭） | 是 | 是 |
 
 ### 3.1 CLIP 零样本基线
 
@@ -112,7 +106,7 @@ python experiments/run_main.py --dataset cifar10 --arch ViT-B/16 --method ist \
     --batch-size 64 --micro-batch 4 --seed 0
 ```
 
-### 3.5 一键跑四数据集三 seed（本次主表来源）
+### 3.5 四个数据集、三个种子的主实验
 
 `scripts/run_three_seeds.sh` 带断点续跑（已有 JSON 自动跳过）、conda 容错：
 
@@ -234,7 +228,7 @@ ASTA 在 IST 自训练回路上加了三个模块，均为**可切换开关**：
 ## 6. 结果汇总
 
 所有数字来自 `metrics/raw/` 中的原始 JSON，`metrics/*.csv` 为可直接读取的表格。
-`top1` = 分类准确率，`corrected` = 传播后伪标签正确率；**未提升的结果如实保留**。
+`top1` = 分类准确率，`corrected` = 传播后伪标签正确率。
 
 ### 6.1 主表：四数据集 top1
 
@@ -287,17 +281,16 @@ Food-101的 corrected 为64.37%，top1为88.29%。这说明两个指标不能互
 
 ---
 
-## 7. 结论与已知限制（如实报告）
+## 7. 结论与已知限制
 
 1. **ASTA未超过自定义IST基线的整体均值**：四数据集平均top1为77.50%对78.85%；本次差值为Cars +0.77、CIFAR-10 −2.08、CIFAR-100 −4.00、Food-101 −0.07个百分点，不能外推为对官方IST的比较。
 2. **指标需要分别报告**：主表、匹配消融、视图级入队对照中，corrected与top1的变化幅度不同，不应只用伪标签正确率推断分类收益。
 3. **“传播休眠”限于本工程配置和流长度**：`orig`下可能未满库；`all`下自定义IST第19步传播，官方CLIP在上述例子中第20步传播。
 4. **ICG证据边界**：代码保留了ICG接口，但`metrics/raw/`未归档独立的ICG全量probe结果，本README不据此断言同质性信号普遍无效。
 5. **协议差异**：本工程从第0步更新并累计更新前预测；官方CLIP等库满才更新，并在适应后评估。内部匹配消融没有消除与官方协议的这些差异。
-6. **复现材料边界**：归档JSON未完整记录所有有效配置、依赖版本和权重摘要；本次仅核对文件与统计，未重新训练，也未验证跨后端等价性。`requirements.txt`提到的`setup_server.sh`未随本目录提供，需按第2节手动准备环境。
+6. **复现材料边界**：归档JSON未完整记录所有有效配置、依赖版本和权重摘要；现有统计来自归档文件，跨后端的数值一致性未验证。`requirements.txt`提到的`setup_server.sh`未随本目录提供，需按第2节手动准备环境。
 
-> 本项目定位为**实证分析/负面结果**，以上未提升结果均为真实实验输出，未做选择性报告。
-> `README_original.md`保留为历史开发笔记，含旧的“忠实复现”、部署路径等表述；当前复现边界以本文件和实际代码为准。
+早期实验配置见[开发记录](README_original.md)。实际运行请使用上文的参数与目录。
 
 ---
 

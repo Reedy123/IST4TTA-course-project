@@ -14,7 +14,7 @@
 
     zeroshot : 不聚合、不入库、不更新（纯 CLIP 零样本）
     simpaug  : 只做 SimpAug 极值聚合，不训练（论文 Ours(SimpAug) 档）
-    ist      : 忠实复现官方实现（FIFO 库 / L2 图 / NMS / 双向 CE / 固定 PMA）
+    ist      : 基于 CLIP 的自定义 IST 基线（FIFO 库 / L2 图 / NMS / 双向 CE / 固定 PMA）
     asta     : M1 语义锚定传播 + M2 极值校正软聚合 + M3 类先验感知软蒸馏
 """
 
@@ -131,7 +131,7 @@ class TTAConfig:
 def default_graph_config(method: str) -> GraphConfig:
     """按方法给出默认构图配置。"""
     if method == "ist":
-        # 忠实复现：未归一化特征 + L2 + 无互近邻 + fp16
+        # 自定义 IST 配置：未归一化特征 + L2 + 无互近邻 + fp16
         return GraphConfig(k=50, metric="l2", gamma=3.0, normalize=False,
                            mutual=False, csls=False, precision="fp16")
     # ASTA：视觉图用稳健的 L2 配置（与 IST 同域）。
@@ -201,7 +201,7 @@ class TTATrainer:
         self.last_solution = None          # CG 热启动用
         self.diag: list[dict] = []         # 机理实验用
         self.row_mismatch = 0              # 传播取行错位次数（应为 0）
-        # 传播/训练时点审计（用于核对官方触发行为，见补充实验说明必补一）
+        # 记录首次图传播和参数更新的批次，便于比较不同入队方式
         self._prop_steps: list[int] = []   # 实际执行图传播的批次 step
         self._update_steps: list[int] = [] # 实际执行梯度更新的批次 step
         self._first_prop_step: int | None = None
@@ -720,7 +720,7 @@ class TTATrainer:
         out.update(self.throughput.summary())
         out["method"] = cfg.method
         out["row_mismatch"] = int(self.row_mismatch)
-        # ---- 触发/队列审计（补充实验说明必补一）----
+        # ---- 记录触发时点和队列长度----
         out["bank_entries"] = cfg.bank_entries
         out["bank_capacity"] = int(cfg.bank_size)
         out["entries_per_batch"] = (

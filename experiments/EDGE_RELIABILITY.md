@@ -53,4 +53,4 @@ Gaussian Noise Level 5，10000张；seed42，batch128，extend8，K50（实际�
 
 Uniform使用该组当前预测计算出的CV权重均值；Shuffled-CV按原图八视图块用独立`default_rng(420517)`打乱权重。两者不改变训练全局随机状态。不同组模型轨迹不同，控制组不借用另一组未来的概率或权重。
 
-本轮完整命令、Git基础版本、未提交源码快照、配置、日志、权重均保存到新的`~/work/ist-edge-reliability-时间戳/`。不推送GitHub。
+实验在服务器上按时间戳分目录保存命令、Git 版本、源码快照、配置、日志和权重。

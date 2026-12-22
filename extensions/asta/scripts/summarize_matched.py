@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""汇总必补二的 5 配置对照结果（统一设置，seed 0）。
+"""汇总五种配置的对照结果（统一设置，seed 0）。
 
 读取：
   results/matched_ablation/{matched_base,no_M1,no_M2,no_M3}/  -> 新跑

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""必补三：整理四数据集三 seed 主表（逐种子 + 均值±标准差）。
+"""汇总四个数据集、三个随机种子的分类结果（逐种子 + 均值±标准差）。
 
 从 --dir（默认 results/main）读取
   {dataset}_ViT-B-16_{method}_seed{0,1,2}.json

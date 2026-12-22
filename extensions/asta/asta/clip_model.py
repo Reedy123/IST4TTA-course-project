@@ -156,7 +156,7 @@ def _load_openai_clip(arch: str, device):
 
 
 def _load_open_clip(arch: str, device):
-    """OpenCLIP 后端，加载 OpenAI 的原始权重以保证数值等价。"""
+    """OpenCLIP 后端，加载 OpenAI 的预训练权重。"""
     patch_torch_load()
     import open_clip
 
@@ -203,7 +203,7 @@ def load_clip_backend(arch: str, device, backend: str = "auto"):
 class CLIPWrapper(nn.Module):
     """对 CLIP 的薄封装，统一暴露特征、logits 与文本锚。
 
-    支持两种后端（数值等价，都加载 OpenAI 权重）：
+    支持两种后端（均使用 OpenAI 权重，数值一致性未验证）：
         - `clip`      openai/CLIP，`import clip`
         - `open_clip` OpenCLIP，`import open_clip`（pretrained='openai'）
 

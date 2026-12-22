@@ -1,6 +1,6 @@
 # 记忆库入库筛选：第一阶段
 
-用途：课程方案 A，独立入口 online_filtered.py；online.py、utils/、模型和损失保持作者原版。分支 feature/memory-admission。未推送。
+该实验比较四种记忆库入库策略。独立入口为 `online_filtered.py`，模型和损失函数沿用原实现。
 
 四模式：original、confidence、consistency、combined；参数 --admission、--confidence_threshold（默认0.8）、--consistency_threshold（默认0.75）。
 

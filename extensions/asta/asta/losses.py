@@ -5,7 +5,7 @@ import torch.nn.functional as F
 
 
 def ist_criterion(outputs: torch.Tensor, targets: torch.Tensor) -> torch.Tensor:
-    """官方 online_clip.py 的 criterion，逐行复现。
+    """沿用官方 online_clip.py 中 criterion 的双向交叉熵计算方式。
 
     沿**样本轴**与**类别轴**各做一次 softmax 后取平均：
 

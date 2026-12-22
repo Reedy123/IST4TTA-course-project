@@ -1,4 +1,6 @@
-# Featurize 最小复现
+# Featurize 最小复现（历史分支）
+
+以下步骤适用于 `featurize-minimal`。课程效率实验请使用[课程分支的复现步骤](README.md#环境配置与运行)。
 
 本协作仓库基于 JingInAI/IST4TTA，保留作者四条提交、原始 README.md 和 MIT LICENSE。
 官方来源：https://github.com/JingInAI/IST4TTA
@@ -7,11 +9,11 @@
 
 ## 历史与大文件说明
 
-协作分支当前树不跟踪数据或权重。作者历史中已有 8.6MB 权重，为保留原始 commit 未重写历史，因此首次推送仍包含这个历史对象。若要求远端历史也完全没有权重，必须另选不保留原始 commit 的发布方式，不能两者兼得。本次没有推送。
+数据集需单独准备。上游 Git 历史包含约 8.6 MB 的预训练权重。
 
 ## 服务器步骤
 
-以下命令仅供未来 Linux x86_64 服务器执行。本次未安装、未上机验证。
+以下命令适用于 Linux x86_64，早期部署脚本未在新环境中完整验证。
 
 ```bash
 # 克隆协作仓库后，进入其根目录
@@ -39,4 +41,4 @@ conda 必须预先可用。环境方案依然是候选方案，CUDA 11.4/cu117 �
 
 协作远程 origin：https://github.com/Reedy123/IST4TTA-course-project 。upstream 保留作者仓库；工作分支为 featurize-minimal。不要向 upstream 推送，也不要使用强制推送。
 
-GitHub CLI 当前未安装，不能确认 CLI 登录状态；浏览器登录和 SSH 鉴权也未验证。不读取或输出凭据。创建远端前复核暂存差异，确认后再配置 origin 和推送。数据、环境、验证记录、结果及凭据不提交。
+提交前检查暂存文件，排除本地数据、环境、模型权重和访问凭据。
